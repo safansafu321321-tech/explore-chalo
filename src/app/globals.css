@@ -1,26 +1,327 @@
 @import "tailwindcss";
 
+/* ─── Explore Chalo Design System ─── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color tokens */
+  --ec-navy-950: #050a14;
+  --ec-navy-900: #0b1426;
+  --ec-navy-800: #132038;
+  --ec-navy-700: #1c2d4a;
+  --ec-gold-400: #d4b978;
+  --ec-gold-500: #c9a962;
+  --ec-gold-600: #a88b4a;
+  --ec-cream-50: #faf8f4;
+  --ec-cream-100: #f5f0e8;
+  --ec-cream-200: #ebe3d6;
+  --ec-terracotta: #c4704a;
+  --ec-sage: #8b9a7d;
+  --ec-sand: #d4c4a8;
+  --ec-white: #ffffff;
+  --ec-black: #000000;
+
+  /* Semantic */
+  --background: var(--ec-cream-50);
+  --foreground: var(--ec-navy-900);
+  --muted: var(--ec-navy-700);
+  --accent: var(--ec-gold-500);
+  --surface: var(--ec-white);
+  --surface-dark: var(--ec-navy-900);
+
+  /* Typography scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  --text-8xl: 6rem;
+
+  /* Spacing scale */
+  --space-section: clamp(5rem, 10vw, 9rem);
+  --space-section-sm: clamp(3rem, 6vw, 5rem);
+  --container-max: 1400px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem);
+
+  /* Animation tokens */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 700ms;
+  --duration-cinematic: 1200ms;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 2rem;
+  --radius-full: 9999px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-dark: var(--surface-dark);
+  --color-navy-950: var(--ec-navy-950);
+  --color-navy-900: var(--ec-navy-900);
+  --color-navy-800: var(--ec-navy-800);
+  --color-navy-700: var(--ec-navy-700);
+  --color-gold-400: var(--ec-gold-400);
+  --color-gold-500: var(--ec-gold-500);
+  --color-gold-600: var(--ec-gold-600);
+  --color-cream-50: var(--ec-cream-50);
+  --color-cream-100: var(--ec-cream-100);
+  --color-cream-200: var(--ec-cream-200);
+  --color-terracotta: var(--ec-terracotta);
+  --color-sage: var(--ec-sage);
+  --color-sand: var(--ec-sand);
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-outfit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ec-gold-500);
+  color: var(--ec-navy-900);
+}
+
+/* ─── Typography utilities ─── */
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ─── Scrollbar ─── */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ec-cream-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ec-gold-500);
+  border-radius: var(--radius-full);
+}
+
+/* ─── Grain overlay ─── */
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ─── Video overlay gradients ─── */
+
+.video-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 10, 20, 0.4) 0%,
+    rgba(5, 10, 20, 0.2) 40%,
+    rgba(5, 10, 20, 0.7) 100%
+  );
+}
+
+.video-overlay-radial {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    rgba(5, 10, 20, 0.5) 100%
+  );
+}
+
+/* ─── Magnetic button glow ─── */
+
+.glow-gold {
+  box-shadow: 0 0 40px rgba(201, 169, 98, 0.25);
+}
+
+/* ─── Section divider ─── */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ec-gold-500) 50%,
+    transparent
+  );
+  opacity: 0.3;
+}
+
+/* ─── Card hover lift ─── */
+
+.card-lift {
+  transition: transform var(--duration-slow) var(--ease-premium),
+    box-shadow var(--duration-slow) var(--ease-premium);
+}
+
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(11, 20, 38, 0.12);
+}
+
+/* ─── Text gradient ─── */
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--ec-gold-400), var(--ec-gold-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Marquee ─── */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* ─── Float animation ─── */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ─── Pulse ring ─── */
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ─── Line reveal ─── */
+
+.line-reveal {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ─── Form inputs ─── */
+
+input[type="date"] {
+  color-scheme: light;
+  min-height: 46px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Focus styles (accessibility) ─── */
+
+:focus-visible {
+  outline: 2px solid var(--ec-gold-500);
+  outline-offset: 3px;
+}
+
+/* ─── Reduced motion ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
