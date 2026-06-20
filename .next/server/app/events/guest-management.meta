@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/events/layout,_N_T_/events/[slug]/layout,_N_T_/events/[slug]/page,_N_T_/events/guest-management"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/events/$d$slug/__PAGE__",
+    "/events/$d$slug",
+    "/events",
+    "/_index",
+    "/_head"
+  ]
+}

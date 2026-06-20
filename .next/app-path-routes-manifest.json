@@ -1,0 +1,18 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/api/enquiry/route": "/api/enquiry",
+  "/blog/[slug]/page": "/blog/[slug]",
+  "/blog/page": "/blog",
+  "/contact/page": "/contact",
+  "/destinations/page": "/destinations",
+  "/events/[slug]/page": "/events/[slug]",
+  "/events/page": "/events",
+  "/favicon.ico/route": "/favicon.ico",
+  "/gallery/page": "/gallery",
+  "/page": "/",
+  "/travel/[slug]/page": "/travel/[slug]",
+  "/travel/page": "/travel",
+  "/weddings/page": "/weddings"
+}
